@@ -10,6 +10,7 @@ rol: 'UX/UI Designer'
 tiempo: 'Feb 2023'
 categoria: 'Product Design'
 type: 'Mobile App'
+industry: 'Fintech'
 ---
 
 

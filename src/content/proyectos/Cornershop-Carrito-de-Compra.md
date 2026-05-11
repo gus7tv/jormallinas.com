@@ -10,6 +10,7 @@ rol: 'UX/UI Designer'
 tiempo: 'Oct 2022'
 categoria: 'Product Design'
 type: 'Mobile App'
+industry: 'E-commerce'
 ---
 
 

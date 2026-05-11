@@ -19,6 +19,7 @@ const proyectos = defineCollection({
 		rol: z.string(),
 		tiempo: z.string(),
 		categoria: z.string(),
+		industry: z.string().optional(),
 	}),
 });
 
