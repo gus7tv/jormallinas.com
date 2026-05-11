@@ -1,13 +1,14 @@
 ---
 interface Props {
     color: string;
+    last?: boolean;
 }
 
-const { color } = Astro.props;
+const { color, last = false } = Astro.props;
 ---
 
 <div class="bullets">
-    <div class:list={["bullet-point", color]}></div>
+    <div class:list={["bullet-point", color, { last }]}></div>
 </div>
 <style>
    .bullet-point {
@@ -40,6 +41,7 @@ const { color } = Astro.props;
         top: 46px;
     }
 
+    .bullet-point.last::before,
     .bullet-point.tertiaryb::before {
         display: none;
     }
@@ -52,5 +54,14 @@ const { color } = Astro.props;
     }
     .tertiaryb {
         --bullet-color: var(--tertiary-200);
-    } 
+    }
+    .empty {
+        --bullet-color: transparent;
+    }
+
+    @media (max-width: 575.98px) {
+        .bullet-point::before {
+            height: 80px;
+        }
+    }
 </style>
