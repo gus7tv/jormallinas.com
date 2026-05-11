@@ -12,14 +12,9 @@ import MouseHover from './MouseHover.jsx'
     <div class="hero">
         <div class="hero__text position-relative">
             <canvas id="canvas-saludo"></canvas>
-            <h1 class="text-center text-2xl sm-text-2xl xs-text-base text-semibold name">Soy Jormary Llinas • Web Designer y UX/UI Designer</h1>
-            <h2 class="text-center text-lg sm-text-lg xs-text-base text-regular mb-24 enunciado">Ayudo a startups, agencias de diseño y pequeñas empresas a convertir ideas en aplicaciones y páginas web responsive, optimizadas para ofrecer experiencias intuitivas que atraen y retienen usuarios.</h2>
+            <h1 class="text-center text-2xl sm-text-2xl xs-text-base text-semibold name">Soy Jormary Llinas • Product Designer</h1>
+            <h2 class="text-center text-lg sm-text-lg xs-text-base text-regular mb-24 enunciado">Transformo la visión de negocio en productos digitales escalables.</h2>
             
-            <div class="hero__buttons">
-                <Button link="/#form" type="primary">
-                    Contactar
-                </Button>
-            </div>
         </div>
     </div>
 </header>
@@ -71,7 +66,7 @@ import MouseHover from './MouseHover.jsx'
         background-position: bottom;
         background-size: cover;
         position: relative;
-        height: 720px;
+        height: 698px;
         display: grid;
         place-items: center;
         }
@@ -247,16 +242,25 @@ import MouseHover from './MouseHover.jsx'
 
 <script is:inline src="https://unpkg.com/@rive-app/canvas@2.7.0"></script>
 <script is:inline>
+        const greetings = ["Hola!", "Hi!"];
+        let currentIndex = 0;
         const r = new rive.Rive({
-        src: "/saludo.riv",
-        canvas: document.getElementById("canvas-saludo"),
-        autoplay: true,
-        // artboard: "Arboard", // Optional. If not supplied the default is selected
-        stateMachines: "State Machine 1",
-        onLoad: () => {
-          // Ensure the drawing surface matches the canvas size and device pixel ratio
-          r.resizeDrawingSurfaceToCanvas();
-        },
-      });
+          src: "/saludo.riv",
+          canvas: document.getElementById("canvas-saludo"),
+          autoplay: true,
+          animations: greetings[currentIndex],
+          onLoad: () => {
+            r.resizeDrawingSurfaceToCanvas();
+          },
+        });
+        r.on(rive.EventType.Loop, () => {
+          currentIndex = (currentIndex + 1) % greetings.length;
+          r.stop(greetings);
+          r.play(greetings[currentIndex]);
+        });
+        r.on(rive.EventType.Stop, () => {
+          currentIndex = (currentIndex + 1) % greetings.length;
+          r.play(greetings[currentIndex]);
+        });
 </script>
 

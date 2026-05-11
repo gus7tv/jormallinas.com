@@ -10,6 +10,7 @@ rol: 'UX/UI Designer'
 tiempo: 'Jun-Jul 2024'
 categoria: 'Product Design'
 type: 'Mobile App'
+industry: 'Fintech'
 ---
 
 <div class="col-2-section mb-40">
